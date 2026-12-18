@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Configuration;
 using Autofac;
 using SkSampleContractsLayer.Contracts.Interfaces;
 using SkSampleDataAccessLayer.DataAccess;
@@ -16,7 +15,7 @@ namespace SkWebApiLayer
             containerBuilder.RegisterType<SkAppContext>()
                 .InstancePerRequest()
                 .UsingConstructor(typeof(string))
-                .WithParameter("connectName", ConfigurationManager.ConnectionStrings["SampleAppConnection"].ConnectionString);
+                .WithParameter("connectName", SkAppConnection.Get(SkAppConnection.SampleAppConnectionName));
 
             containerBuilder.RegisterGeneric(typeof(BaseRepository<,>))
                 .As(typeof(IRepository<>))

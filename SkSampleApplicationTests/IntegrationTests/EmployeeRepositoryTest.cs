@@ -1,7 +1,6 @@
 ﻿using NUnit.Framework;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,7 +17,7 @@ namespace SkSampleApplicationTests.IntegrationTests
         [SetUp]
         public void Initialize()
         {
-            var context = new SkAppContext(ConfigurationManager.ConnectionStrings["SampleAppConnection"].ConnectionString);
+            var context = new SkAppContext(SkAppConnection.Get(SkAppConnection.SampleAppConnectionName));
             _employeeRepository = new EmployeeRepository(context);
 
         }

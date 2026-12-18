@@ -33,7 +33,7 @@ namespace SkSampleDataAccessLayer.Implementations
                     {
                         EmployeedId = e.EmployeedId,
                         EmployeeName = e.EmployeeName,
-                        Age = (DateTime.Today.Year - e.EmployeeBirthday.Year),
+                        Age = (DateTimeOffset.UtcNow.Year - e.EmployeeBirthday.Year),
                         DepartmentName = d.DepartmentName
                     };
                 return employeeDataModel.ToList();
@@ -59,7 +59,7 @@ namespace SkSampleDataAccessLayer.Implementations
                     {
                         EmployeedId = e.EmployeedId,
                         EmployeeName = e.EmployeeName,
-                        Age = (DateTime.Today.Year - e.EmployeeBirthday.Year),
+                        Age = (DateTimeOffset.UtcNow.Year - e.EmployeeBirthday.Year),
                         DepartmentName = result.DepartmentName
                     };
                 return employeeDataModel.ToList();
